@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessBridge for PWD</title>
+    <link rel="stylesheet" href="webpage.css">
+</head>
+<body>
+<header>
+    <nav class="navigation">
+        <h2 class="logo">AccessBridge</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="btnLogin-popup">Login</button>
+    </nav>
+</header>
+
+<section id="home" class="section home">
+    <div class="hero">
+        <h1>Empowering Senior Citizens Through Smart Information Management.</h1>
+        <p>Access to information is a right. Discover tools, resources, and best practices to manage information efficiently and inclusively.</p>
+    </div>
+</section>
+
+<!-- Add the rest of your sections like home_mini_text_left, about, etc. -->
+
+<div class="wrapper">
+    <span class="icon-close">
+        <ion-icon name="close-outline"></ion-icon>
+    </span>
+
+    <!-- Login Form -->
+    <div class="form-box login">
+        <h2>Login</h2>
+        <form action="login_backend.php" method="post">
+            <div class="input-box">
+                <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                <input type="email" name="l_email" required>
+                <label>Email</label>
+            </div>
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                <input type="password" name="l_password" required>
+                <label>Password</label>
+            </div>
+            <div class="remember-forgot">
+                <label><input type="checkbox">Remember me</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="login-register">
+                <p>Don't have an account? <a href="form_register.php" class="register-link">Register</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="form-box register">
+        <h2>Registration</h2>
+        <form action="register_backend.php" method="post" name="register">
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person"></ion-icon></span>
+                <input type="text" name="username" required>
+                <label>Username</label>
+            </div>
+
+            <div class="input-box">
+                <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                <input type="email" name="email" required>
+                <label>Email</label>
+            </div>
+
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                <input type="password" name="password" required>
+                <label>Password</label>
+            </div>
+            <div class="remember-forgot">
+                <label><input type="checkbox"> I agree to the terms and conditions</label>
+            </div>
+            <button type="submit" class="btn" name="submit">Register</button>
+            <div class="login-register">
+                <p>Already have an account? <a href="#" class="login-link">Login</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer_social-icons">
+        <ion-icon name="mail" class="f_email"></ion-icon>
+        <ion-icon name="logo-twitter" class="f_twitter"></ion-icon>
+        <ion-icon name="logo-instagram" class="f_insta"></ion-icon>
+        <ion-icon name="chatbubble-ellipses-outline" class="f_messenger"></ion-icon>
+        <ion-icon name="logo-facebook" class="f_fb"></ion-icon>
+    </div>
+    <p>&copy; 2024 AccessBridge | All Rights Reserved</p>
+</footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const registerLink = document.querySelector('.register-link');
+        const loginLink = document.querySelector('.login-link');
+        const loginForm = document.querySelector('.form-box.login');
+        const registerForm = document.querySelector('.form-box.register');
+        const wrapper = document.querySelector('.wrapper');
+        const loginBtn = document.querySelector('.btnLogin-popup');
+        const closeBtn = document.querySelector('.icon-close');
+
+        registerLink.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        });
+
+        loginLink.addEventListener('click', () => {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+
+        loginBtn.addEventListener('click', () => {
+            wrapper.style.display = 'block';
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            wrapper.style.display = 'none';
+        });
+    });
+</script>
+<script>
+    document.querySelector('.btnLogin-popup').addEventListener('click', function () {
+      document.querySelector('.wrapper').classList.add('active-popup');
+    });
+  
+    document.querySelector('.icon-close').addEventListener('click', function () {
+      document.querySelector('.wrapper').classList.remove('active-popup');
+    });
+  </script>
+  
+
+</body>
+</html>
